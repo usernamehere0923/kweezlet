@@ -32,7 +32,7 @@ export function HotkeyInput({ children }: { children: ReactNode }): ReactNode {
       window.removeEventListener("pointerdown", onPointer, true);
       window.removeEventListener("keydown", onKey, true);
     };
-  }, []);
+  }, [last]);
   return createElement(LastInput, { value: last }, children);
 }
 

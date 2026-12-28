@@ -130,7 +130,7 @@ describe("a draft", () => {
 
     await userEvent.click(within(card(1)).getByRole("button", { name: "Delete term" }));
     await waitFor(() => expect(calls.filter((c) => c.method === "PATCH")).toHaveLength(3));
-    expect((calls.at(-1)?.body as { cards: unknown[] }).cards).toEqual([{ ...CAT, checked: true }]);
+    expect((calls.at(-1)!.body as { cards: unknown[] }).cards).toEqual([{ ...CAT, checked: true }]);
   });
 
   test("a live reload never resets a card being typed in", async () => {

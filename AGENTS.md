@@ -9,7 +9,7 @@ Quizlet-style flashcard app. React + Tailwind UI, Cloudflare Worker (Hono) API, 
 - `npm run deploy` ships GitHub's `master` only (`scripts/release.sh`), never the current branch; it dumps the live DB to `backups/` itself. Never ask the user to back up first. Migrations stay additive: old code runs against the new schema until the upload lands.
 - After changing `wrangler.jsonc` → `npm run types`; `assets/icons/*` / `assets/og/card.html` → `gen:icons` / `gen:og`.
 
-Pinned, don't bump: vitest 4.x (`@cloudflare/vitest-pool-workers` needs it), TypeScript 6.x (`typescript-eslint` rejects 7), `compatibility_date`.
+Pinned, don't bump: vitest 4.x (`@cloudflare/vitest-pool-workers` needs it), `compatibility_date`.
 
 ## Look
 

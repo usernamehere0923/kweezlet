@@ -30,7 +30,7 @@ Done, worker side, with tests:
 - Build steps 1–3: the z.ai client (`worker/ai/zai.ts`), prices, prompt, a lenient answer reader with one repair retry (`worker/ai/extract.ts`), the quote check (`worker/ai/verify.ts`), the tables (`ai_drafts`, `ai_draft_pages`, `ai_usage`), the `AiRunner` Durable Object that runs each job from an alarm (`worker/ai/runner.ts`), every route (`worker/ai.ts`), the spending cap, "Download my data" and demo rows.
 - Tests: `test/ai-runs.test.ts` (job flow, one run at a time, failures, repair retry, no double billing on an alarm retry, cap, dedup, save), `test/ai.test.ts`, `test/zai.test.ts`, `test/ai-verify.test.ts`.
 - A stand-in AI for local dev without a key: `ZAI_FAKE=1` in `.dev.vars` (`worker/ai/fake.ts`). It makes cards from the material itself in about 3 s, at no cost; every AI route refuses to run on a non-local host while it is set.
-- The UI may import only types from `worker/` (eslint), so the AI client and `ZAI_API_KEY` never reach the browser.
+- The UI may import only types from `worker/` (Oxlint), so the AI client and `ZAI_API_KEY` never reach the browser.
 - The high code review of the branch (2026-10-26): all 9 findings fixed with tests. A double save writes once; a refused run changes nothing; edits cannot land during a run; a draft holds at most 500 cards; a paid call survives a failed D1 write (the alarm retry writes the stored result).
 - Office files: `src/lib/office.ts` reads `.docx`, `.pptx`, `.xlsx` in the browser into numbered sections (tests: `src/lib/office.test.ts`, zips built by `src/test/zip.ts`). Not wired to a screen yet.
 

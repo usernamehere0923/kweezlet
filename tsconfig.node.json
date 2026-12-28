@@ -8,5 +8,5 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node"]
   },
-  "include": ["vite.config.ts", "vitest.config.ts", "eslint.config.js", "scripts", "worker/crypto.ts"]
+  "include": ["vite.config.ts", "vitest.config.ts", "scripts", "worker/crypto.ts"]
 }
