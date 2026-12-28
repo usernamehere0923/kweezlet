@@ -335,7 +335,7 @@ describe("set form", () => {
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(calls.some((c) => c.method === "POST")).toBe(true));
-    expect((calls.find((c) => c.method === "POST")?.body as { terms: unknown[] }).terms).toHaveLength(1);
+    expect((calls.find((c) => c.method === "POST")!.body as { terms: unknown[] }).terms).toHaveLength(1);
     expect(calls.some((c) => c.method === "PUT")).toBe(false);
   });
 

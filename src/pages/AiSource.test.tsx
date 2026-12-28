@@ -209,7 +209,7 @@ describe("the name a draft keeps", () => {
     await userEvent.click(await screen.findByRole("button", { name: /^Page 1:/ }));
     await userEvent.click(screen.getByRole("button", { name: "Create cards" }));
     await waitFor(() => expect(calls.some((c) => c.method === "POST")).toBe(true));
-    const name = (calls.find((c) => c.method === "POST")?.body as { sourceName: string }).sourceName;
+    const name = (calls.find((c) => c.method === "POST")!.body as { sourceName: string }).sourceName;
     expect(name).toHaveLength(200);
     expect(name.endsWith(".pdf")).toBe(true);
   });
